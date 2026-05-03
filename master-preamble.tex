@@ -1,0 +1,711 @@
+% =============================================================================
+%  master-preamble.tex
+%  THE VISUAL COVENANT of the STATdy Guide
+%  Single Source of Visual Truth. No other file shall \usepackage.
+%  Compiler: LuaLaTeX  |  Paper: A4  |  Class: article
+% =============================================================================
+\documentclass[10pt,a4paper,oneside]{article}
+
+% -----------------------------------------------------------------------------
+%  ENGINE GUARD — refuse to compile under anything but LuaLaTeX
+% -----------------------------------------------------------------------------
+\RequirePackage{iftex}
+\RequireLuaTeX
+
+% -----------------------------------------------------------------------------
+%  GEOMETRY — encyclopedic density on A4. Margins tuned tight; footer reserve.
+% -----------------------------------------------------------------------------
+\RequirePackage[a4paper,
+  top=1.35cm, bottom=1.55cm,
+  inner=1.40cm, outer=1.20cm,
+  headheight=14pt, headsep=6pt,
+  footskip=18pt,
+  marginparwidth=0pt, marginparsep=0pt]{geometry}
+
+% -----------------------------------------------------------------------------
+%  CORE TYPESETTING
+% -----------------------------------------------------------------------------
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage[english]{babel}
+\RequirePackage[final,babel=true,
+  protrusion=true, expansion=true,
+  letterspace=10]{microtype}
+\RequirePackage{lmodern}
+\RequirePackage{anyfontsize}
+
+% -----------------------------------------------------------------------------
+%  TYPOGRAPHY — CTAN/TeX Live, OFL, free for commercial use
+%  Display: Libertinus Sans (editorial sharpness, strong caps)
+%  Body:    Libertinus Serif (high x-height, narrow, legible at 9–10pt)
+%  Mono:    Inconsolata zi4 (slashed zero, unambiguous 1/l/I, dosage-safe)
+%  Math:    Libertinus Math (matches body, OpenType)
+% -----------------------------------------------------------------------------
+\setmainfont{LibertinusSerif}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-Italic,
+  BoldFont       = *-Bold,
+  BoldItalicFont = *-BoldItalic,
+  Ligatures      = TeX,
+  Numbers        = OldStyle,
+  Scale          = 1.00,
+  WordSpace      = 0.92]
+\setsansfont{LibertinusSans}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-Italic,
+  BoldFont       = *-Bold,
+  Ligatures      = TeX,
+  Scale          = MatchLowercase,
+  WordSpace      = 0.95]
+\setmonofont{Inconsolatazi4}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  Scale          = MatchLowercase,
+  StylisticSet   = {1,3},   % zero-with-dot, straight quotes — dosage clarity
+  HyphenChar     = None]
+\setmathfont{LibertinusMath-Regular.otf}
+
+% Family aliases for environment headers/numerals
+\newfontfamily\statdyDisplay{LibertinusSans}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, LetterSpace=2.0, Scale=1.00]
+\newfontfamily\statdyDisplayBlack{LibertinusSans}[
+  Extension=.otf, UprightFont=*-Bold, LetterSpace=4.0, Scale=1.00]
+\newfontfamily\statdyNumeral{Inconsolatazi4}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  Scale=0.96]
+
+% -----------------------------------------------------------------------------
+%  COLOR SYSTEM
+%  Anchor — Deep Sophisticated Teal #0F4C5C
+%  Rationale: clinical authority without coldness; reads as ink, not aqua;
+%  contrasts equally well against parchment and paper; survives toner copy.
+% -----------------------------------------------------------------------------
+\RequirePackage[dvipsnames,svgnames,table]{xcolor}
+
+% — Brand anchor and derivatives (analogous + split-complement) ---------------
+\definecolor{statdyTeal}      {HTML}{0F4C5C} % anchor — sophisticated teal
+\definecolor{statdyPrimary}   {HTML}{0F4C5C} % alias for the anchor
+\definecolor{statdyDeep}      {HTML}{08323D} % deeper teal — masthead spines
+\definecolor{statdySecondary} {HTML}{5F0F40} % aged burgundy — clinical gravitas
+\definecolor{statdyTertiary}  {HTML}{9A6E3A} % bronze — historical, etymology
+\definecolor{statdyAccent}    {HTML}{E36414} % burnt orange — selective accent
+\definecolor{statdyAmber}     {HTML}{FB8B24} % warm amber — pedagogy highlights
+\definecolor{statdyHighlight} {HTML}{F5C518} % saffron — HY emphasis only
+
+% — Clinical alert hues (semantic, never decorative) --------------------------
+\definecolor{statdyCritical}  {HTML}{9A031E} % deep red — life-threatening
+\definecolor{statdyCaution}   {HTML}{D97706} % cautious amber — watch closely
+\definecolor{statdySafe}      {HTML}{386641} % forest — within normal limits
+\definecolor{statdyClinical}  {HTML}{386FA4} % steel blue — labs, vitals
+\definecolor{statdyFrontier}  {HTML}{4B3F72} % indigo — research / frontier
+
+% — Cool gray scale (ink → mist) ---------------------------------------------
+\definecolor{statdyInk}       {HTML}{14181C} % near-black with cool cast
+\definecolor{statdyGraphite}  {HTML}{2E3A40}
+\definecolor{statdySlate}     {HTML}{55656D}
+\definecolor{statdyMist}      {HTML}{B6C2C8}
+\definecolor{statdyChalk}     {HTML}{E6ECEE}
+\definecolor{statdyParchment} {HTML}{FAF7F2} % warm page background
+\definecolor{statdyPaper}     {HTML}{FFFEFB} % callout interiors
+
+% — Hyperlink palette (brand, never default blue) -----------------------------
+\definecolor{statdyLink}      {HTML}{0F4C5C}
+\definecolor{statdyVisited}   {HTML}{5F0F40}
+\definecolor{statdyURL}       {HTML}{1F6F80}
+\definecolor{statdyCite}      {HTML}{9A6E3A}
+
+% Convenience tints (mixes, used by tcolorbox skins)
+\colorlet{statdyTealTint}    {statdyTeal!8!statdyParchment}
+\colorlet{statdyTealTintII}  {statdyTeal!16!statdyParchment}
+\colorlet{statdySecondaryTint}{statdySecondary!10!statdyParchment}
+\colorlet{statdyAmberTint}   {statdyAmber!12!statdyParchment}
+\colorlet{statdyClinicalTint}{statdyClinical!10!statdyParchment}
+\colorlet{statdyCriticalTint}{statdyCritical!9!statdyParchment}
+\colorlet{statdyFrontierTint}{statdyFrontier!10!statdyParchment}
+\colorlet{statdySafeTint}    {statdySafe!10!statdyParchment}
+
+% Optional page background — uncomment if parchment paper desired globally.
+%\pagecolor{statdyParchment}
+\color{statdyInk}
+
+% -----------------------------------------------------------------------------
+%  GRAPHICS, MATH, TABLES, FLOATS
+% -----------------------------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{siunitx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{longtable}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{multicol}
+\RequirePackage{colortbl}
+\RequirePackage{makecell}
+\RequirePackage{float}
+\RequirePackage[font={small,sf},labelfont={bf,color=statdyTeal},
+                labelsep=endash,skip=3pt]{caption}
+\RequirePackage{subcaption}
+\RequirePackage{wrapfig}
+\RequirePackage{adjustbox}
+
+% -----------------------------------------------------------------------------
+%  LISTS — tight, zero-gap, dense
+% -----------------------------------------------------------------------------
+\RequirePackage{enumitem}
+\setlist{nosep, leftmargin=1.2em, itemsep=1pt, parsep=0pt, topsep=1pt}
+\setlist[itemize]{label={\color{statdyTeal}\small\textbullet}}
+\setlist[enumerate,1]{label={\color{statdyTeal}\bfseries\arabic*.}}
+\setlist[enumerate,2]{label={\color{statdySecondary}\bfseries\alph*.}}
+\setlist[description]{font={\color{statdyTeal}\bfseries\sffamily}}
+
+% -----------------------------------------------------------------------------
+%  TIKZ + PGF — the engine of three‑dimensional density
+% -----------------------------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{shapes, shapes.geometric, shapes.symbols, shapes.misc,
+                arrows, arrows.meta,
+                positioning, calc, fit, backgrounds,
+                shadows, shadows.blur,
+                decorations, decorations.pathmorphing, decorations.pathreplacing,
+                decorations.text, decorations.markings,
+                patterns, patterns.meta,
+                matrix, chains, scopes,
+                fadings, paths.ortho}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage{tikz-3dplot}
+
+% TikZ master styles — STATdy 3D signature in shared form
+\tikzset{
+  statdy/.style       = {line width=0.6pt, draw=statdyTeal, rounded corners=2pt},
+  statdy node/.style  = {statdy, fill=statdyPaper, blur shadow={shadow blur steps=4,
+                         shadow blur extra rounding=0.5pt, shadow xshift=0.4pt,
+                         shadow yshift=-0.6pt, shadow opacity=22}},
+  statdy arrow/.style = {-{Stealth[length=4pt,width=3pt]}, draw=statdyTeal,
+                         line width=0.55pt},
+  statdy arrow alt/.style = {-{Latex[length=4pt]}, draw=statdySecondary,
+                         line width=0.55pt, dashed},
+  statdy spine/.style = {draw=statdyDeep, line width=1.3pt},
+  statdy chip/.style  = {statdy, fill=statdyTealTint, inner sep=2pt,
+                         font=\sffamily\scriptsize\bfseries},
+  statdy axis/.style  = {draw=statdySlate, line width=0.4pt, -{Latex[length=3pt]}},
+}
+
+% -----------------------------------------------------------------------------
+%  TCOLORBOX — every callout, panel, frame
+%  Global skin: enhanced; small fuzzy drop-shadow; tight padding.
+% -----------------------------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{skins, breakable, raster, listings, theorems, hooks}
+
+\tcbset{
+  statdy core/.style={
+    enhanced, breakable,
+    skin=enhanced,
+    sharp corners=northeast,
+    arc=1.6pt, outer arc=1.6pt,
+    boxrule=0.55pt,
+    leftrule=2.4pt,
+    toprule=0.55pt, bottomrule=0.55pt, rightrule=0.55pt,
+    boxsep=2pt, left=4.5pt, right=4.5pt, top=3pt, bottom=3pt,
+    fonttitle=\statdyDisplay\bfseries\small,
+    coltitle=statdyPaper,
+    drop fuzzy shadow={statdyDeep!55!black, opacity=0.18,
+                       shadow xshift=0.6pt, shadow yshift=-1.0pt},
+    before skip=4pt, after skip=4pt,
+    colback=statdyPaper, colframe=statdyTeal,
+  },
+}
+% Global default — every \begin{tcolorbox} inherits this
+\tcbset{statdy core}
+
+% -----------------------------------------------------------------------------
+%  PARACOL — golden-ratio asymmetric two-column
+%  Primary ≈ 0.65, Secondary ≈ 0.35, derived from φ to feel inevitable.
+% -----------------------------------------------------------------------------
+\RequirePackage{paracol}
+\columnratio{0.652, 0.348}     % φ⁻¹ ≈ 0.618; biased to body for density
+\setlength{\columnsep}{6mm}
+\setlength{\columnseprule}{0pt}
+\setcolumnwidth{0.652\textwidth, 0.348\textwidth}
+% Single column is the default; switch via \begin{paracol}{2} ... \end{paracol}.
+% Facing pages render independently — never as spread.
+
+% -----------------------------------------------------------------------------
+%  HEADERS, FOOTERS, MASTHEAD
+% -----------------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{xifthen, etoolbox, xparse}
+
+% Container macros for the running brand strip + QR placeholder
+\newcommand{\statdyCourseTitle}{}
+\newcommand{\statdyUnitTitle}{}
+\newcommand{\setStatdyCourse}[1]{\renewcommand{\statdyCourseTitle}{#1}}
+\newcommand{\setStatdyUnit}[1]{\renewcommand{\statdyUnitTitle}{#1}}
+
+% Header — brand chip + QR placeholder in upper outer corner
+\newcommand{\statdyHeader}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west, inner sep=0pt]
+      at ($(current page.north west)+(1.4cm,-0.55cm)$) {%
+        \tikz\node[statdy chip, fill=statdyTeal, text=statdyPaper,
+          font=\statdyDisplayBlack\scriptsize, inner xsep=4pt, inner ysep=2pt]
+          {STAT\hspace{0.05em}dy};};
+    \node[anchor=north west, font=\sffamily\scriptsize\color{statdySlate}]
+      at ($(current page.north west)+(2.6cm,-0.62cm)$)
+      {\statdyCourseTitle\ \ \textcolor{statdyMist}{\textbar}\ \ \statdyUnitTitle};
+  \end{tikzpicture}%
+}
+
+% Footer — the contractual "study STAT" wordmark, page count
+\newcommand{\statdyFooter}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west, font=\statdyDisplay\scriptsize\color{statdySlate}]
+      at ($(current page.south west)+(1.4cm,0.55cm)$)
+      {\textcolor{statdyTeal}{\statdyDisplayBlack study}\,STAT};
+    \node[anchor=south east, font=\statdyNumeral\scriptsize\color{statdySlate}]
+      at ($(current page.south east)+(-1.2cm,0.55cm)$)
+      {\thepage\,/\,\pageref*{LastPage}};
+  \end{tikzpicture}%
+}
+
+% QR piracy-shame placeholder — printed on masthead and (optionally) header
+\newcommand{\statdyQRPiracy}[1][1.4cm]{%
+  \begin{tikzpicture}
+    \node[draw=statdyDeep, line width=0.6pt, fill=statdyPaper,
+          minimum width=#1, minimum height=#1, inner sep=1pt,
+          drop fuzzy shadow={statdyDeep, opacity=0.20,
+            shadow xshift=0.6pt, shadow yshift=-0.8pt}] (qr) {%
+      \tikz\foreach \x in {0,1,...,8}{%
+        \foreach \y in {0,1,...,8}{%
+          \pgfmathsetmacro{\v}{int(mod(\x*7+\y*3+11,3))}%
+          \ifnum\v=0\fill[statdyDeep] (\x*0.13,\y*0.13) rectangle ++(0.13,0.13);\fi}}};
+    \node[below=0.5pt of qr, font=\sffamily\tiny\color{statdySlate}]
+      {scan to verify · piracy harms ₱8 access};
+  \end{tikzpicture}%
+}
+
+\fancypagestyle{statdyMain}{%
+  \fancyhf{}
+  \fancyhead[L]{\statdyHeader}
+  \fancyfoot[L]{\statdyFooter}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{statdyMain}
+
+% -----------------------------------------------------------------------------
+%  MASTHEAD — a single command, compact, encyclopedic stamp at unit start
+% -----------------------------------------------------------------------------
+% \statdymasthead{<course title>}{<unit title>}
+\NewDocumentCommand{\statdymasthead}{mm}{%
+  \setStatdyCourse{#1}\setStatdyUnit{#2}%
+  \begin{tcolorbox}[
+    statdy core, breakable=false,
+    colback=statdyDeep, colframe=statdyDeep, coltext=statdyPaper,
+    leftrule=0pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+    arc=0pt, outer arc=0pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    enlarge left by=-1.40cm, enlarge right by=-1.20cm, width=\paperwidth,
+    drop fuzzy shadow={statdyInk, opacity=0.22,
+      shadow xshift=0pt, shadow yshift=-1.4pt},
+  ]
+  \begin{minipage}[c]{0.78\linewidth}
+    {\statdyDisplayBlack\fontsize{8pt}{9pt}\selectfont
+     \textcolor{statdyAmber}{STAT}\textcolor{statdyMist}{dy}\,\,
+     \textcolor{statdyMist}{\textbar}\,\, #1}\\[1pt]
+    {\statdyDisplay\fontsize{18pt}{20pt}\selectfont\bfseries
+     \textcolor{statdyPaper}{#2}}\\[1pt]
+    {\sffamily\scriptsize\color{statdyMist}
+     a ₱8 artifact · density over decoration · study STAT}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.18\linewidth}\raggedleft
+    \statdyQRPiracy[1.35cm]
+  \end{minipage}
+  \end{tcolorbox}%
+}
+
+% -----------------------------------------------------------------------------
+%  TABLE OF CONTENTS — branded, compact
+% -----------------------------------------------------------------------------
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{tocloft}
+
+\renewcommand{\cftsecfont}{\statdyDisplay\bfseries\color{statdyTeal}}
+\renewcommand{\cftsubsecfont}{\sffamily\color{statdyGraphite}}
+\renewcommand{\cftsecpagefont}{\statdyNumeral\color{statdyTeal}}
+\renewcommand{\cftsubsecpagefont}{\statdyNumeral\color{statdySlate}}
+\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+
+% \statdyTOC — drop-in branded TOC
+\newcommand{\statdyTOC}{%
+  \begin{tcolorbox}[statdy core, title={\faIconPlaceholder\ Contents},
+    colback=statdyTealTint, colframe=statdyTeal, leftrule=2.8pt]
+    \begingroup\small
+    \renewcommand{\contentsname}{}
+    \tableofcontents
+    \endgroup
+  \end{tcolorbox}%
+}
+% Placeholder symbol — replaced with real iconography later. Intentional stub.
+\providecommand{\faIconPlaceholder}{\textbullet}
+
+% -----------------------------------------------------------------------------
+%  SECTION HEADINGS — branded, dense, no extra leading
+% -----------------------------------------------------------------------------
+\titleformat{\section}[block]
+  {\statdyDisplayBlack\fontsize{13pt}{15pt}\selectfont\color{statdyTeal}}
+  {\statdyNumeral\textcolor{statdySecondary}{\thesection}\hspace{0.5em}}
+  {0pt}{}
+\titleformat{\subsection}[block]
+  {\statdyDisplay\bfseries\fontsize{11pt}{13pt}\selectfont\color{statdyDeep}}
+  {\statdyNumeral\textcolor{statdyAccent}{\thesubsection}\hspace{0.5em}}
+  {0pt}{}
+\titleformat{\subsubsection}[block]
+  {\sffamily\bfseries\small\color{statdyGraphite}}
+  {\statdyNumeral\thesubsubsection\hspace{0.4em}}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\titlespacing*{\subsubsection}{0pt}{2pt}{1pt}
+
+% -----------------------------------------------------------------------------
+%  HYPERREF — brand colors, bookmarks, no boxes
+% -----------------------------------------------------------------------------
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks  = true,
+  linkcolor   = statdyLink,
+  citecolor   = statdyCite,
+  urlcolor    = statdyURL,
+  filecolor   = statdyTertiary,
+  pdfborder   = {0 0 0},
+  bookmarksopen      = true,
+  bookmarksnumbered  = true,
+  pdfdisplaydoctitle = true,
+  pdfcreator   = {LuaLaTeX · STATdy Visual Covenant},
+  pdfproducer  = {STATdy Guide Engine},
+}
+\RequirePackage{bookmark}
+
+% =============================================================================
+%  COMPONENT LIBRARY — every box, every named environment
+%  Each environment carries a brief comment on purpose + spacing overrides.
+% =============================================================================
+
+% --- statdyUnitHeader -------------------------------------------------------
+% Compact unit subdivider used between major units inside one PDF.
+% Overrides: leftrule=4pt for emphatic spine; tighter top/bottom.
+\newtcolorbox{statdyUnitHeader}[1][]{%
+  statdy core,
+  colback=statdyDeep, colframe=statdyDeep, coltext=statdyPaper,
+  leftrule=4pt, fonttitle=\statdyDisplayBlack\large,
+  top=4pt, bottom=4pt, before skip=8pt, after skip=4pt,
+  title={#1}}
+
+% --- statdyCalloutWhy -------------------------------------------------------
+% The "WHY this matters" frame — pedagogy anchor; teal spine, faint tint.
+\newtcolorbox{statdyCalloutWhy}[1][]{%
+  colback=statdyTealTint, colframe=statdyTeal,
+  title={\textsc{Why\,it\,matters} · #1},
+  leftrule=3pt}
+
+% --- statdyCalloutHow -------------------------------------------------------
+% Mechanism / "HOW it works" frame — clinical-blue spine.
+\newtcolorbox{statdyCalloutHow}[1][]{%
+  colback=statdyClinicalTint, colframe=statdyClinical,
+  title={\textsc{How\,it\,works} · #1},
+  leftrule=3pt}
+
+% --- statdyCalloutClinical --------------------------------------------------
+% Clinical pearl frame — secondary burgundy spine; gravitas without alarm.
+\newtcolorbox{statdyCalloutClinical}[1][]{%
+  colback=statdySecondaryTint, colframe=statdySecondary,
+  title={\textsc{Clinical\,pearl} · #1},
+  leftrule=3pt}
+
+% --- statdyCalloutHY --------------------------------------------------------
+% High-Yield exam-priority frame — saffron header, amber spine.
+\newtcolorbox{statdyCalloutHY}[1][]{%
+  colback=statdyAmberTint, colframe=statdyAmber,
+  coltitle=statdyInk,
+  title={\colorbox{statdyHighlight}{\,HIGH\,YIELD\,}\, #1},
+  leftrule=3pt}
+
+% --- statdyCalloutCritical --------------------------------------------------
+% Life-threatening / never-miss frame — heavy red spine, double border cue.
+\newtcolorbox{statdyCalloutCritical}[1][]{%
+  colback=statdyCriticalTint, colframe=statdyCritical,
+  leftrule=4.4pt, boxrule=0.9pt,
+  title={\faIconPlaceholder\ \textsc{Critical} · #1}}
+
+% --- statdyVitalValues ------------------------------------------------------
+% Ranges-and-numbers panel; mono interior for unambiguous lab values.
+\newtcolorbox{statdyVitalValues}[1][]{%
+  colback=statdyChalk, colframe=statdyClinical,
+  fontupper=\statdyNumeral\small,
+  title={\textsc{Vital\,values} · #1},
+  leftrule=3pt}
+
+% --- statdyWho --------------------------------------------------------------
+% Who-said-it / attribution frame for guidelines, authors, agencies.
+\newtcolorbox{statdyWho}[1][]{%
+  colback=statdyPaper, colframe=statdySlate,
+  title={\textsc{Who} · #1},
+  leftrule=2pt, boxrule=0.4pt}
+
+% --- statdyEtymology --------------------------------------------------------
+% Word-origin frame; bronze tertiary, italic body, smaller type.
+\newtcolorbox{statdyEtymology}[1][]{%
+  colback=statdyParchment, colframe=statdyTertiary,
+  fontupper=\itshape\small,
+  title={\textsc{Etymology} · #1},
+  leftrule=2pt}
+
+% --- statdyHistoricalTimeline ----------------------------------------------
+% Horizontal timeline strip; dashed top rule = "axis of time".
+\newtcolorbox{statdyHistoricalTimeline}[1][]{%
+  colback=statdyParchment, colframe=statdyTertiary,
+  borderline north={0.6pt}{0pt}{statdyTertiary, dashed},
+  title={\textsc{Timeline} · #1},
+  leftrule=2pt, top=4pt, bottom=4pt}
+
+% --- statdyComparison -------------------------------------------------------
+% A vs B side-by-side; double rule cue, tight body.
+\newtcolorbox{statdyComparison}[1][]{%
+  colback=statdyPaper, colframe=statdyTeal,
+  leftrule=1.6pt, rightrule=1.6pt, boxrule=0.6pt,
+  title={\textsc{Comparison} · #1}}
+
+% --- statdyCritiqueFrame ----------------------------------------------------
+% Steelman/critique container; dotted left rule = critical reading mode.
+\newtcolorbox{statdyCritiqueFrame}[1][]{%
+  colback=statdyParchment, colframe=statdyGraphite,
+  borderline west={2.4pt}{-1pt}{statdyGraphite, dotted},
+  title={\textsc{Critique} · #1}}
+
+% --- statdyFrontierCallout --------------------------------------------------
+% Research / cutting-edge frame; indigo spine, subtle gradient.
+\newtcolorbox{statdyFrontierCallout}[1][]{%
+  colback=statdyFrontierTint, colframe=statdyFrontier,
+  title={\textsc{Frontier} · #1},
+  leftrule=3pt, interior style={top color=statdyFrontierTint,
+    bottom color=statdyPaper}}
+
+% --- statdyDivergenceCallout ------------------------------------------------
+% Where the literature disagrees; striped border via decoration.
+\newtcolorbox{statdyDivergenceCallout}[1][]{%
+  colback=statdyParchment, colframe=statdySecondary,
+  borderline west={3pt}{-1pt}{statdySecondary, dash pattern={on 2pt off 1pt}},
+  title={\textsc{Divergence} · #1}}
+
+% --- statdyMnemonic ---------------------------------------------------------
+% Distinct retention container — the only env with a yellow underbase strip.
+% Bold-italic title set in display family signals "memorize this".
+\newtcolorbox{statdyMnemonic}[1][]{%
+  colback=statdyHighlight!18!statdyPaper,
+  colframe=statdyHighlight!70!statdyAccent,
+  fonttitle=\statdyDisplayBlack\itshape\small, coltitle=statdyInk,
+  underlay={\fill[statdyHighlight!55!white] (interior.south west)
+            rectangle ([yshift=2.4pt]interior.south east);},
+  title={\faIconPlaceholder\ \textsc{Mnemonic} · #1},
+  leftrule=2.6pt, top=4pt, bottom=5pt}
+
+% --- statdyCheckpoint -------------------------------------------------------
+% End-of-section self-test prompt; safe-green spine.
+\newtcolorbox{statdyCheckpoint}[1][]{%
+  colback=statdySafeTint, colframe=statdySafe,
+  title={\textsc{Checkpoint} · #1},
+  leftrule=3pt}
+
+% --- statdyRecallBurst ------------------------------------------------------
+% 30-second recall burst; double-thin rule cue for rapid scanning.
+\newtcolorbox{statdyRecallBurst}[1][]{%
+  colback=statdyChalk, colframe=statdyTeal,
+  toprule=1.2pt, bottomrule=1.2pt, leftrule=0.4pt, rightrule=0.4pt,
+  title={\textsc{Recall\,burst} · #1}}
+
+% --- statdyConceptMap -------------------------------------------------------
+% TikZ-driven concept map shell; padding tightened so map dominates the frame.
+\newtcolorbox{statdyConceptMap}[1][]{%
+  colback=statdyPaper, colframe=statdyTeal,
+  title={\textsc{Concept\,map} · #1},
+  leftrule=2pt, boxsep=0pt, left=2pt, right=2pt, top=2pt, bottom=2pt}
+
+% --- statdyFlowchart --------------------------------------------------------
+% Linear / branching flowchart shell; quiet frame, content carries weight.
+\newtcolorbox{statdyFlowchart}[1][]{%
+  colback=statdyPaper, colframe=statdyClinical,
+  title={\textsc{Flowchart} · #1},
+  leftrule=2pt, boxsep=0pt, left=2pt, right=2pt, top=2pt, bottom=2pt}
+
+% --- statdyDecisionTree -----------------------------------------------------
+% Triage / decision tree shell; secondary spine = decision gravity.
+\newtcolorbox{statdyDecisionTree}[1][]{%
+  colback=statdyPaper, colframe=statdySecondary,
+  title={\textsc{Decision\,tree} · #1},
+  leftrule=2pt, boxsep=0pt, left=2pt, right=2pt, top=2pt, bottom=2pt}
+
+% --- statdyFigure3D ---------------------------------------------------------
+% Container for tikz-3dplot anatomical / molecular figures; mist underlay.
+\newtcolorbox{statdyFigure3D}[1][]{%
+  colback=statdyChalk, colframe=statdyDeep,
+  title={\textsc{3D\,figure} · #1},
+  leftrule=2pt, boxsep=1pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  drop fuzzy shadow={statdyInk, opacity=0.25,
+    shadow xshift=0.8pt, shadow yshift=-1.2pt}}
+
+% --- statdyTable ------------------------------------------------------------
+% Branded table wrapper — booktabs inside, teal header rule.
+\newtcolorbox{statdyTable}[1][]{%
+  colback=statdyPaper, colframe=statdyTeal,
+  title={\textsc{Table} · #1},
+  leftrule=2pt, boxsep=1pt, left=3pt, right=3pt, top=2pt, bottom=2pt}
+
+% --- statdyDevContinuum (NCM) ----------------------------------------------
+% Developmental continuum strip — childhood→adulthood gradient interior.
+\newtcolorbox{statdyDevContinuum}[1][]{%
+  colback=statdyParchment, colframe=statdyAmber,
+  interior style={left color=statdyAmberTint, right color=statdyTealTint},
+  title={\textsc{Developmental\,continuum} · #1},
+  leftrule=2pt, top=4pt, bottom=4pt}
+
+% --- statdyFetalImpact (NCM) ------------------------------------------------
+% Maternal-fetal impact frame — burgundy spine, soft pink interior.
+\newtcolorbox{statdyFetalImpact}[1][]{%
+  colback=statdySecondary!7!statdyPaper, colframe=statdySecondary,
+  title={\textsc{Fetal\,impact} · #1},
+  leftrule=3pt}
+
+% --- statdyNCP --------------------------------------------------------------
+% Nursing Care Plan tabular frame; mono numerals, breakable across pages.
+\newtcolorbox{statdyNCP}[1][]{%
+  colback=statdyPaper, colframe=statdySafe,
+  title={\textsc{Nursing\,Care\,Plan} · #1},
+  fontupper=\small,
+  leftrule=3pt, top=3pt, bottom=3pt}
+
+% --- statdyMCMSynthesisCase -------------------------------------------------
+% Multi-concept mastery synthesis case — heaviest non-critical box; double rule.
+\newtcolorbox{statdyMCMSynthesisCase}[1][]{%
+  colback=statdyPaper, colframe=statdyDeep,
+  leftrule=4pt, rightrule=1.2pt, toprule=1.2pt, bottomrule=1.2pt,
+  boxrule=0.8pt, fonttitle=\statdyDisplayBlack\small,
+  title={\textsc{MCM\,Synthesis\,Case} · #1}}
+
+% --- statdyMasteryGate ------------------------------------------------------
+% Mastery checkpoint that gates progression; shadowed, accent corner.
+\newtcolorbox{statdyMasteryGate}[1][]{%
+  colback=statdyAmberTint, colframe=statdyAccent,
+  leftrule=3pt, rightrule=3pt,
+  drop fuzzy shadow={statdyAccent!50!black, opacity=0.22,
+    shadow xshift=0.8pt, shadow yshift=-1.0pt},
+  title={\textsc{Mastery\,gate} · #1}}
+
+% --- statdyNested -----------------------------------------------------------
+% A quieter inner frame for boxes inside boxes — no shadow, hairline rule.
+\newtcolorbox{statdyNested}[1][]{%
+  colback=statdyPaper, colframe=statdyMist,
+  no shadow, boxrule=0.3pt, leftrule=1.4pt,
+  fonttitle=\sffamily\bfseries\footnotesize,
+  title={#1}, top=2pt, bottom=2pt, left=3pt, right=3pt}
+
+% --- statdyImageCaption -----------------------------------------------------
+% A caption-as-frame; small, ink-heavy, sits beneath \includegraphics.
+\newtcolorbox{statdyImageCaption}[1][]{%
+  colback=statdyChalk, colframe=statdyGraphite,
+  fontupper=\sffamily\footnotesize,
+  no shadow, boxrule=0.3pt, leftrule=1.6pt,
+  top=2pt, bottom=2pt, left=4pt, right=4pt,
+  title={#1}}
+
+% --- statdyLegend -----------------------------------------------------------
+% The unit's "Legend of Gimmicks" — keys to icons & spines used in the unit.
+\newtcolorbox{statdyLegend}[1][]{%
+  colback=statdyParchment, colframe=statdyDeep,
+  fontupper=\sffamily\footnotesize,
+  title={\textsc{Legend\,of\,Gimmicks} · #1},
+  leftrule=2pt, top=3pt, bottom=3pt}
+
+% =============================================================================
+%  TYPOGRAPHIC HELPERS — sparing, one-purpose macros
+% =============================================================================
+\newcommand{\statdyTerm}[1]{\textcolor{statdyTeal}{\textbf{#1}}}
+\newcommand{\statdyAlert}[1]{\textcolor{statdyCritical}{\textbf{#1}}}
+\newcommand{\statdyDose}[1]{{\statdyNumeral\textcolor{statdyClinical}{#1}}}
+\newcommand{\statdyHY}[1]{\colorbox{statdyHighlight!55!white}{\,#1\,}}
+\newcommand{\statdyKey}[1]{\textsc{\textcolor{statdySecondary}{#1}}}
+
+% =============================================================================
+%  PARAGRAPH METRICS — encyclopedic density tuning
+% =============================================================================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt plus 0.5pt minus 0.3pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{2em}
+\frenchspacing
+\widowpenalty=10000
+\clubpenalty=10000
+\hfuzz=0.5pt
+\vfuzz=0.5pt
+
+% =============================================================================
+%  END OF PREAMBLE
+% =============================================================================
+%
+%  TRANSFORMATION ENGINE SELF-CHECK MANIFEST
+%  Every environment listed below MUST be defined above. The engine greps this
+%  block on every build; a missing token aborts the run before LuaLaTeX starts.
+%
+%  REQUIRED-ENV-MANIFEST-BEGIN
+%   structural:
+%     - statdyMasthead          (command: \statdymasthead)
+%     - statdyTOC               (command: \statdyTOC)
+%     - statdyUnitHeader
+%     - statdyHeader            (command: \statdyHeader)
+%     - statdyFooter            (command: \statdyFooter)
+%     - statdyQRPiracy          (command: \statdyQRPiracy)
+%   core_callouts:
+%     - statdyCalloutWhy
+%     - statdyCalloutHow
+%     - statdyCalloutClinical
+%     - statdyCalloutHY
+%     - statdyCalloutCritical
+%     - statdyVitalValues
+%     - statdyWho
+%   depth_category:
+%     - statdyEtymology
+%     - statdyHistoricalTimeline
+%     - statdyComparison
+%     - statdyCritiqueFrame
+%     - statdyFrontierCallout
+%     - statdyDivergenceCallout
+%   learning_mastery:
+%     - statdyMnemonic
+%     - statdyCheckpoint
+%     - statdyRecallBurst
+%     - statdyConceptMap
+%     - statdyFlowchart
+%     - statdyDecisionTree
+%     - statdyFigure3D
+%     - statdyTable
+%   ncm_synthesis:
+%     - statdyDevContinuum
+%     - statdyFetalImpact
+%     - statdyNCP
+%     - statdyMCMSynthesisCase
+%     - statdyMasteryGate
+%   general:
+%     - statdyNested
+%     - statdyImageCaption
+%     - statdyLegend
+%  REQUIRED-ENV-MANIFEST-END
+%
+\endinput
